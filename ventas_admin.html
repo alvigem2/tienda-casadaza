@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Ventas</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+</head>
+<body>
+    <div class="sidebar">
+    <h2>Admin</h2>
+    <button onclick="location.href='admin.html'">Inicio</button> <!-- Redirección -->
+    <button onclick="location.href='banners_admin.html'">Banners</button>
+    <button onclick="location.href='productos_admin.html'">Productos</button>
+    <button onclick="location.href='registro_admin.html'">Registrar</button>
+    <button onclick="location.href='ventas_admin.html'">Ventas</button>
+    <button id="logout">Cerrar sesión</button>
+  </div>
+
+    <div class="main-content">
+        <h2>VENTAS</h2>
+
+        <!-- Filtros -->
+        <div class="filtros">
+            <label>Fecha inicio:
+                <input type="date" id="fecha-inicio">
+            </label>
+            <label>Fecha fin:
+                <input type="date" id="fecha-fin">
+            </label>
+            <button id="btn-filtrar">Filtrar</button>
+        </div>
+
+        <!-- Tabla de ventas -->
+        <table class="tabla-ventas">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>FECHA</th>
+                    <th>CLIENTE</th>
+                    <th>TOTAL</th>
+                    <th>VER</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-ventas">
+                <!-- Aquí se cargan las ventas desde admin_ventas.js -->
+            </tbody>
+        </table>
+
+        <!-- Total de ventas -->
+        <div class="total-ventas">
+            <strong id="total-ventas-text">TOTAL VENTAS: 0.00</strong>
+        </div>
+    </div>
+
+    <!-- Modal Detalle Venta -->
+    <div id="modal-detalle" class="modal">
+        <div class="modal-content">
+            <span id="cerrar-modal" class="cerrar">&times;</span>
+            <h2 id="modal-titulo">Detalle de Venta</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio U.</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="detalle-tabla">
+                    <!-- Se carga por JS -->
+                </tbody>
+            </table>
+            <div class="total-detalle">
+                <strong id="detalle-total">TOTAL: 0.00</strong>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/adminSupabaseClient.js"></script>
+    <script src="js/admin_ventas.js"></script>
+</body>
+</html>

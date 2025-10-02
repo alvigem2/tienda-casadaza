@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Daza Licorería</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav class="navbar">
+    <!-- Logo -->
+    <div class="nav-left">
+      <img src="https://chmcceutjbxjftdinllk.supabase.co/storage/v1/object/public/imagenes/logo1.jpg" alt="Logo Casa Daza" class="logo-img">
+    </div>
+
+    <!-- Solo visible en CELULAR -->
+    <div class="navbar-top-row mobile-only">
+      <div class="hamburger-menu" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Buscar...">
+        <div class="search-results"></div>
+      </div>
+      <a href="#" class="cart-icon">🛒 <span id="cart-count" class="cart-count">0</span></a>
+    </div>
+
+    <!-- Solo visible en TABLET/PC -->
+    <div class="nav-center desktop-only">
+      <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Buscar...">
+        <div class="search-results"></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right desktop-only">
+      <a href="#" class="cart-icon">🛒 <span id="cart-count" class="cart-count">0</span></a>
+    </div>
+  </nav>
+</header>
+
+<!-- BANNER SLIDER -->
+<section class="banner-slider">
+  <div class="slides-container">
+    <div class="slides" id="slides-container">
+      <!-- Se cargarán con JS desde Supabase -->
+    </div>
+    <button class="btn-prev" onclick="cambiarSlide(-1)">&#10094;</button>
+    <button class="btn-next" onclick="cambiarSlide(1)">&#10095;</button>
+  </div>
+</section>
+
+<!-- PRODUCTOS DESTACADOS -->
+<section class="seccion-inicio-productos">
+  <h2 class="titulo-seccion">Productos Destacados</h2>
+  <section class="productos" id="productos-destacados">
+    <!-- Se cargan con JS -->
+  </section>
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <a href="productos.html" class="btn-ver-mas">Ver más productos</a>
+  </div>
+</section>
+
+<!-- BOTONES FLOTANTES DE REDES -->
+<div class="social-buttons">
+  <a href="https://facebook.com" target="_blank" class="social-button fb">📘</a>
+  <a href="https://instagram.com" target="_blank" class="social-button ig">📸</a>
+  <a href="https://wa.me/591XXXXXXX" target="_blank" class="social-button wa">💬</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="https://chmcceutjbxjftdinllk.supabase.co/storage/v1/object/public/imagenes/logo1.jpg" alt="Logo Casa Daza" />
+      <p>Casa Daza Licorería</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Productos</a></li>
+        <li><a href="#">Promociones</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contacto">
+      <h4>Contáctanos</h4>
+      <p>📞  +591 78900000</p>
+      <p>📧  contacto@casadaza.com</p>
+      <p>📍  La Paz - Bolivia</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Casa Daza Licorería. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- CARRITO FLOTANTE -->
+<div id="carrito-container" class="carrito-container hidden">
+  <div class="carrito-header">
+    <h3>Tu carrito</h3>
+    <span class="cerrar-carrito" onclick="cerrarCarrito()">✖</span>
+  </div>
+  <div id="carrito-items" class="carrito-items"></div>
+  <div class="carrito-footer">
+    <p>Total: <span id="carrito-total">Bs. 0</span></p>
+    <button onclick="vaciarCarrito()" style="margin-bottom: 0.5rem;">Vaciar carrito</button>
+    <button onclick="realizarPedido()">Realizar pedido</button>
+  </div>
+</div>
+
+<div id="mensaje-agregado" class="mensaje-agregado hidden">✅ Producto agregado al carrito</div>
+
+<!-- Supabase SDK y scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="js/supabaseClient.js" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/script.js" defer></script>
+<script src="js/buscador.js" defer></script>
+
+</body>
+</html>

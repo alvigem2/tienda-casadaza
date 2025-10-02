@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Daza Licorería</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav class="navbar">
+    <!-- Logo -->
+    <div class="nav-left">
+      <img src="https://chmcceutjbxjftdinllk.supabase.co/storage/v1/object/public/imagenes/logo1.jpg" alt="Logo Casa Daza" class="logo-img">
+    </div>
+
+    <!-- Solo visible en CELULAR -->
+    <div class="navbar-top-row mobile-only">
+      <div class="hamburger-menu" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Buscar...">
+        <div class="search-results"></div>
+      </div>
+      <a href="#" class="cart-icon">🛒 <span id="cart-count" class="cart-count">0</span></a>
+    </div>
+
+    <!-- Solo visible en TABLET/PC -->
+    <div class="nav-center desktop-only">
+      <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Buscar...">
+        <div class="search-results"></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right desktop-only">
+      <a href="#" class="cart-icon">🛒 <span id="cart-count" class="cart-count">0</span></a>
+    </div>
+  </nav>
+</header>
+
+  <!-- 🧾 Contenido de Contacto -->
+  <main class="contacto">
+    <h1>Contáctanos</h1>
+    <p>¿Tienes dudas, pedidos especiales o sugerencias? Escríbenos, será un gusto ayudarte.</p>
+
+    <ul class="info-contacto">
+      <li>📱 WhatsApp: <a href="https://wa.me/5917XXXXXXX" target="_blank">+591 7XX XXX XX</a></li>
+      <li>✉️ Correo: <a href="mailto:contacto@casadaza.com">contacto@casadaza.com</a></li>
+      <li>📷 Instagram: <a href="https://instagram.com/casadaza" target="_blank">@casadaza</a></li>
+    </ul>
+
+    <!-- Si luego quieres agregar un formulario, va aquí -->
+
+  </main>
+
+  <!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="https://chmcceutjbxjftdinllk.supabase.co/storage/v1/object/public/imagenes/logo1.jpg" alt="Logo Casa Daza" />
+      <p>Casa Daza Licorería</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Productos</a></li>
+        <li><a href="#">Promociones</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contacto">
+      <h4>Contáctanos</h4>
+      <p>📞  +591 78900000</p>
+      <p>📧  contacto@casadaza.com</p>
+      <p>📍  La Paz - Bolivia</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Casa Daza Licorería. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- Supabase SDK y scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="js/supabaseClient.js" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/buscador.js" defer></script>
+
+</body>
+</html>

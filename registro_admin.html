@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registrar Venta</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <button onclick="location.href='admin.html'">Inicio</button>
+        <button onclick="location.href='banners_admin.html'">Banners</button>
+        <button onclick="location.href='productos_admin.html'">Productos</button>
+        <button onclick="location.href='registro_admin.html'">Registrar</button>
+        <button onclick="location.href='ventas_admin.html'">Ventas</button>
+        <button id="logout">Cerrar sesión</button>
+    </div>
+
+    <!-- Contenedor principal -->
+    <main class="main">
+        <h2>Registrar venta</h2>
+
+        <!-- Sección para seleccionar productos -->
+        <div class="form-venta">
+            <label for="producto">Producto:</label>
+            <input list="lista-productos" id="producto" placeholder="Buscar producto..." />
+            <datalist id="lista-productos">
+                <!-- Opciones cargadas dinámicamente desde JS -->
+            </datalist>
+
+            <label for="cantidad">Cantidad:</label>
+            <input type="number" id="cantidad" min="1" value="1" />
+
+            <label for="cliente_nombre">Cliente:</label>
+            <input type="text" id="cliente_nombre" placeholder="Nombre del cliente">
+
+            <button id="btn-agregar" class="btn">Agregar</button>
+        </div>
+
+        <!-- Tabla de productos añadidos a la venta -->
+        <div class="tabla-venta">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio Unitario</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-detalle">
+                    <!-- Filas añadidas con JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Total y botón para registrar -->
+        <div class="resumen-venta">
+            <h3>Total: Bs. <span id="total-venta">0.00</span></h3>
+            <button id="btn-registrar" class="btn btn-registrar">Registrar venta</button>
+        </div>
+
+        <!-- Últimas ventas registradas -->
+        <div class="ultimas-ventas">
+            <h3>Últimas ventas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="ultimas-ventas-body">
+                    <!-- Ventas cargadas por JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/adminSupabaseClient.js"></script>
+    <script src="js/admin_registrar.js"></script>
+</body>
+</html>

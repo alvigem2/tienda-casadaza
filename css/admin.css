@@ -1,0 +1,864 @@
+/* =================== LOGIN =================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 40px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.login-container input,
+.login-container button {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.login-container input {
+  border: 1.5px solid #ccc;
+}
+
+.login-container button {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.login-container button:hover {
+  background-color: #2ecc71;
+}
+
+#error-message {
+  color: red;
+  text-align: center;
+  margin-top: 10px;
+  display: none;
+}
+
+@media (max-width: 500px) {
+  .login-container {
+    margin: 40px 20px;
+    padding: 30px 20px;
+  }
+
+  .login-container h2 {
+    font-size: 24px;
+  }
+}
+
+
+/* =================== DASHBOARD =================== */
+/* General */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 180px;
+  height: 100vh;
+  background-color: #27ae60;
+  color: white;
+  padding: 20px;
+  position: fixed;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar button {
+  width: 100%;
+  margin-bottom: 10px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  border-radius: 7px;
+  background-color: #219c55;
+  transform: scale(1.07);
+}
+
+.main-content {
+  margin-left: 195px;
+  padding: 10px;
+  flex-grow: 1;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-email {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+/* Paneles superiores */
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 5px;
+  flex-shrink: 0;
+}
+
+.stat-panel {
+  flex: 1;
+  background-color: white;
+  padding: 20px;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.2s ease;
+  font-size: 12px;
+}
+
+.stat-panel:hover {
+  transform: scale(1.05);
+}
+
+/* Middle row */
+.middle-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  height: 140px;
+}
+
+.banners-panel {
+  width: 400px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banners-panel:hover,
+.total-ganancias:hover{
+  transform: scale(1.05);
+}
+
+.total-ganancias {
+  width: 250px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.ganancias-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ganancias-header h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+#rangoGanancias {
+  font-size: 12px;
+  padding: 5px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+/* Carrusel banners */
+.banners-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.banner-img-container {
+  width: 220px;
+  height: 80px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner-img-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.carousel-btn {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #27ae60;
+}
+
+/* Bottom row */
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  height: 260px;
+}
+
+.ventas-analytics {
+  width: 600px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.ventas-analytics h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+canvas {
+  width: 100% !important;
+  height: 180px !important;
+}
+
+.productos-vendidos {
+  width: 300px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  font-size: 10px;
+  overflow-y: auto;
+}
+
+.productos-vendidos h3 {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.productos-vendidos ul {
+  padding-left: 16px;
+  margin: 0;
+}
+
+.productos-vendidos li {
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+
+/* =================== BANNERS ADMIN =================== */
+/* Estilo base del cuerpo */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden; /* Evita scroll global, lo maneja .main-content */
+  display: flex; /* Layout en columnas (sidebar + main) */
+}
+
+/* Contenedor principal del contenido */
+.main-content {
+  margin-left: 200px; /* Deja espacio al costado para sidebar */
+  padding: 20px;
+  overflow-y: auto; /* Scroll solo en esta área */
+  height: 100vh;
+  width: calc(100% - 200px);
+  box-sizing: border-box;
+}
+
+/* Panel visual contenedor */
+.panel {
+  background-color: #fff;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+/* Estilos del formulario para agregar banner */
+.form-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+/* INPUTS DE BANNERS*/
+.form-banner input[type="file"] {
+  width: 300px;
+}
+
+.form-banner input[type="number"]{
+  width: 100px;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.form-banner input[type="text"] {
+  width: 300px;
+  padding: 8px;
+  font-size: 14px;
+}
+/* INPUTS DE BANNERS*/
+
+.form-banner label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.form-banner button {
+  padding: 8px 14px;
+  background-color: #3366cc;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Tabla de banners */
+#tablaBanners {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+#tablaBanners th,
+#tablaBanners td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  font-size: 14px;
+}
+
+#tablaBanners img {
+  width: 100px;
+  border-radius: 4px;
+}
+
+/* Botones de acción */
+.boton-accion {
+  padding: 6px 10px;
+  font-size: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+.boton-accion.editar {
+  background-color: #f0ad4e;
+}
+
+.boton-accion.guardar {
+  background-color: #5cb85c;
+}
+
+.boton-accion.eliminar {
+  background-color: #d9534f;
+}
+
+/* =================== PRODUCTOS ADMIN =================== */
+
+/* ========== FORMULARIO DE PRODUCTOS (PARTE SUPERIOR) ========== */
+.form-producto {
+  display: flex;                  /* Coloca los campos uno al lado del otro */
+  flex-wrap: wrap;               /* Permite que los elementos bajen de línea si no hay espacio */
+  gap: 10px;                     /* Espacio entre campos */
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.form-producto input[type="text"],
+.form-producto input[type="number"],
+.form-producto input[type="file"] {
+  flex: 1 1 calc(33.33% - 10px);  /* Ocupa un tercio del ancho del contenedor, ajustado con el gap */
+  padding: 8px;                   /* Espacio interno */
+  border: 1px solid #ccc;         /* Borde gris claro */
+  border-radius: 400px;             /* Bordes redondeados */
+}
+
+.form-producto label {
+  flex: 1 1 100%;                /* Las etiquetas ocupan toda la fila */
+  display: flex;
+  align-items: center;
+  gap: 5px;                      /* Espacio entre texto del label e input */
+  font-size: 14px;
+}
+
+.form-producto button {
+  padding: 10px 15px;            /* Tamaño del botón */
+  background-color: #0066cc;     /* Azul */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.form-producto button:hover {
+  background-color: #004999;     /* Azul más oscuro al pasar el mouse */
+}
+
+
+/* ========== TABLA DE PRODUCTOS ========== */
+#tablaProductos {
+  width: 100%;                   /* Ocupa todo el ancho disponible */
+  border-collapse: collapse;     /* Une los bordes de las celdas */
+  box-shadow: 0 0 5px rgba(0,0,0,0.1); /* Sombra sutil */
+  margin-top: 20px;
+}
+
+#tablaProductos th,
+#tablaProductos td {
+  padding: 10px;                 /* Espaciado interno */
+  text-align: center;           /* Centrado del texto */
+  border: 1px solid #ccc;       /* Borde gris claro entre celdas */
+  font-size: 14px;
+}
+
+/* ========== BOTONES EN LA TABLA ========== */
+#tablaProductos td button {
+  padding: 6px 10px;
+  font-size: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+#tablaProductos .btn-editar {
+  background-color: #f0ad4e;
+}
+
+#tablaProductos .btn-eliminar {
+  background-color: #5cb85c;
+}
+
+#tablaProductos .btn-guardar {
+  background-color: #d9534f;
+}
+#tablaProductos .btn-ver {
+  background-color: #007bff;    /* Azul */
+  color: white;
+}
+
+#tablaProductos .btn-ver {
+  background-color: #007bff;    /* Azul */
+  color: white;
+}
+
+/* 🎯 NUEVO ESTILO PARA EL BOTÓN "Editar IMG" */
+.boton-accion.editar-imagen {
+  background-color: #17a2b8; /* Celeste */
+  margin-top: 5px;
+  padding: 6px 8px;
+  font-size: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+
+/* ========== INPUTS EN MODO EDICIÓN (DENTRO DE LA TABLA) ========== */
+
+#tablaProductos input[type="text"],
+#tablaProductos input[type="number"] {
+  padding: 5px;
+  font-size: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  max-width: 100%;               /* Asegura que no exceda el ancho de la celda */
+}
+
+/* 🎯 CAMBIOS DE TAMAÑO INDIVIDUAL POR CAMPO */
+
+/* Campo nombre (ancho moderado) */
+#tablaProductos input[name="nombre"] {
+  width: 150px;
+}
+
+/* Campo precio */
+#tablaProductos input[name="precio"] {
+  width: 60px;                  /* Pequeño ya que solo son números */
+}
+
+/* Campo stock */
+#tablaProductos input[name="stock"] {
+  width: 60px;
+}
+
+/* Campo categoría */
+#tablaProductos input[name="categoria"] {
+  width: 150px;
+  padding: 2px;
+}
+
+/* ========== BOTON PARA ACTUALIZAR IMAGEN========== */
+
+/* ========== MODAL PARA VER IMAGEN ========== */
+.modal {
+  position: fixed;
+  z-index: 10;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);  /* Fondo oscuro semitransparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.boton-accion.editar-imagen {
+  background-color: #17a2b8; /* Color celeste */
+  margin-top: 5px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.modal-contenido {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 500px;
+  text-align: center;
+  position: relative;
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* =================== REGISTRO DE VENTA =================== */
+
+main {
+  margin-left: 215px; /* igual al ancho del sidebar */
+  padding: 10px;
+}
+
+/* Estilo del formulario de registro */
+.form-venta {
+  display: flex;                 /* Coloca los elementos en fila */
+  flex-wrap: wrap;              /* Permite que bajen de línea si no hay espacio */
+  gap: 10px;                    /* Espacio entre elementos */
+  padding: 15px;
+  background-color: #ffffff;    /* Fondo blanco para destacar */
+  border-radius: 8px;           /* Bordes redondeados */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.form-venta label {
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+.form-venta input[type="text"],
+.form-venta input[type="number"] {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Botón para agregar producto a la tabla */
+#btn-agregar {
+  padding: 8px 12px;
+  background-color: #28a745;  /* Verde */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Tabla donde se listan productos agregados */
+.tabla-venta table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tabla-venta th,
+.tabla-venta td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Botón para eliminar una fila de la tabla */
+.btn-eliminar-fila {
+  background-color: #dc3545;  /* Rojo */
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Total final y botón registrar venta */
+.resumen-venta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+#total-venta {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+.btn-registrar {
+  background-color: #007bff; /* Azul */
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-registrar:hover {
+  background-color: #0056b3;
+}
+
+
+
+
+/* ========== FILTROS DE VENTAS ========== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background-color: #ffffff; /* Fondo blanco */
+  border-radius: 8px;         /* Bordes redondeados */
+  box-shadow: 0 0 5px rgba(0,0,0,0.1); /* Sombra sutil */
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.filtros label {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filtros input[type="date"] {
+  padding: 6px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#btn-filtrar {
+  padding: 8px 12px;
+  background-color: #007bff; /* Azul */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#btn-filtrar:hover {
+  background-color: #0056b3;
+}
+
+/* ========== TABLA DE VENTAS ========== */
+.tabla-ventas {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tabla-ventas th,
+.tabla-ventas td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  font-size: 14px;
+}
+
+.tabla-ventas th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+/* ========== TOTAL VENTAS ========== */
+.total-ventas {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+
+/*MODAL*/
+/* ========== MODAL DETALLE DE VENTA ========== */
+.modal {
+  position: fixed;
+  z-index: 1000; /* Más alto que cualquier otro elemento */
+  left: 0; 
+  top: 0;
+  width: 100%; 
+  height: 100%;
+  background-color: rgba(0,0,0,0.6); /* Fondo oscuro */
+  display: none; /* Oculto por defecto */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenido del modal */
+.modal-content {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 700px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Botón cerrar (X) */
+.cerrar {
+  position: absolute;
+  top: 15px; 
+  right: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+}
+
+.cerrar:hover {
+  color: #d9534f;
+}
+
+/* Título del modal */
+#modal-titulo {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+/* Tabla dentro del modal */
+.modal-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+.modal-content th,
+.modal-content td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.modal-content th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+/* Total dentro del modal */
+.total-detalle {
+  text-align: right;
+  font-size: 18px;
+  font-weight: bold;
+  padding-top: 10px;
+}
+
+/* Reducir altura de filas */
+.tabla-ventas td, .tabla-ventas th {
+    padding: 5px 8px; /* antes era más grande */
+}
+
+/* Scroll interno para la tabla */
+.tabla-ventas {
+    border-collapse: collapse;
+    width: 100%;
+    display: block;
+    max-height: 400px; /* altura visible antes de que aparezca scroll */
+    overflow-y: auto;
+}
+
+.tabla-ventas thead {
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 2;
+}

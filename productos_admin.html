@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administrar Productos</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Sidebar de navegación -->
+  <div class="sidebar">
+    <h2>Admin</h2>
+    <button onclick="location.href='admin.html'">Inicio</button>
+    <button onclick="location.href='banners_admin.html'">Banners</button>
+    <button onclick="location.href='productos_admin.html'">Productos</button>
+    <button onclick="location.href='registro_admin.html'">Registrar</button>
+    <button onclick="location.href='ventas_admin.html'">Ventas</button>
+    <button id="logout">Cerrar sesión</button>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <h2>Administrar Productos</h2>
+
+    <!-- Sección para agregar producto -->
+    <section class="panel">
+      <h3>Agregar Producto</h3>
+      <form id="formAgregarProducto" class="form-banner">
+        <input type="file" id="imagenProducto" accept="image/*" required />
+        <input type="text" id="nombreProducto" placeholder="Nombre" required />
+        <input type="number" id="precioProducto" placeholder="Precio" required />
+        <input type="number" id="stockProducto" placeholder="Stock" required />
+
+        <!-- Categoría con datalist -->
+        <input list="listaCategorias" id="categoriaProducto" placeholder="Categoría" required />
+        <datalist id="listaCategorias"></datalist>
+
+        <label><input type="checkbox" id="activoProducto" /> Activo</label>
+        <label><input type="checkbox" id="promocionProducto" /> Promoción</label>
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <!-- Tabla de productos -->
+    <section class="panel">
+      <h3>Lista de Productos</h3>
+        <input type="text" id="buscadorProductos" placeholder="Buscar producto..." style="margin-bottom: 10px; padding: 5px; width: 20%;">
+      <div class="tabla-contenedor">
+        <table id="tablaProductos">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Categoría</th>
+              <th>Activo</th>
+              <th>Promoción</th>
+              <th>Imagen</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/adminSupabaseClient.js"></script>
+  <script src="js/admin_productos.js"></script>
+</body>
+</html>

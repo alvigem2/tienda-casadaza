@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Daza - Promociones</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav class="navbar">
+    <!-- Logo -->
+    <div class="nav-left">
+      <img src="https://chmcceutjbxjftdinllk.supabase.co/storage/v1/object/public/imagenes/logo1.jpg" alt="Logo Casa Daza" class="logo-img">
+    </div>
+
+    <!-- Solo visible en CELULAR -->
+    <div class="navbar-top-row mobile-only">
+      <div class="hamburger-menu" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Buscar...">
+        <div class="search-results"></div>
+      </div>
+      <a href="#" class="cart-icon">🛒 <span id="cart-count" class="cart-count">0</span></a>
+    </div>
+
+    <!-- Solo visible en TABLET/PC -->
+    <div class="nav-center desktop-only">
+      <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Buscar...">
+        <div class="search-results"></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right desktop-only">
+      <a href="#" class="cart-icon">🛒 <span id="cart-count" class="cart-count">0</span></a>
+    </div>
+  </nav>
+</header>
+
+<!-- MAIN -->
+<main>
+  <section class="seccion-promociones">
+    <h1 class="titulo-seccion">Promociones Especiales</h1>
+    <div id="contenedor-promociones" class="productos-promos"></div>
+  </section>
+</main>
+
+<!-- REDES -->
+<div class="social-buttons">
+  <a href="https://facebook.com" target="_blank" class="social-button fb">📘</a>
+  <a href="https://instagram.com" target="_blank" class="social-button ig">📸</a>
+  <a href="https://wa.me/591XXXXXXX" target="_blank" class="social-button wa">💬</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="https://chmcceutjbxjftdinllk.supabase.co/storage/v1/object/public/imagenes/logo1.jpg" alt="Logo Casa Daza" />
+      <p>Casa Daza Licorería</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contacto">
+      <h4>Contáctanos</h4>
+      <p>📞 +591 78900000</p>
+      <p>📧 contacto@casadaza.com</p>
+      <p>📍 La Paz - Bolivia</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Casa Daza Licorería. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- CARRITO -->
+<div id="carrito-container" class="carrito-container hidden">
+  <div class="carrito-header">
+    <h3>Tu carrito</h3>
+    <span class="cerrar-carrito" onclick="cerrarCarrito()">✖</span>
+  </div>
+  <div id="carrito-items" class="carrito-items"></div>
+  <div class="carrito-footer">
+    <p>Total: <span id="carrito-total">Bs. 0</span></p>
+    <button onclick="vaciarCarrito()">Vaciar carrito</button>
+    <button onclick="realizarPedido()">Realizar pedido</button>
+  </div>
+</div>
+
+<!-- MENSAJE -->
+<div id="mensaje-agregado" class="mensaje-agregado hidden">✅ Producto agregado al carrito</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="js/supabaseClient.js" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/promociones.js" defer></script>
+<script src="js/buscador.js"></script>
+
+</body>
+</html>

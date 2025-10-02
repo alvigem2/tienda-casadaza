@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Define el idioma del contenido como español -->
+<head>
+  <meta charset="UTF-8" /> <!-- Codificación de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Adaptación a dispositivos móviles -->
+  <title>Administrar Banners</title> <!-- Título de la pestaña -->
+  <link rel="stylesheet" href="css/admin.css" /> <!-- Enlace al CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> <!-- Cliente Supabase -->
+</head>
+<body>
+  <!-- Barra lateral de navegación -->
+  <div class="sidebar">
+    <h2>Admin</h2>
+    <button onclick="location.href='admin.html'">Inicio</button> <!-- Redirección -->
+    <button onclick="location.href='banners_admin.html'">Banners</button>
+    <button onclick="location.href='productos_admin.html'">Productos</button>
+    <button onclick="location.href='registro_admin.html'">Registrar</button>
+    <button onclick="location.href='ventas_admin.html'">Ventas</button>
+    <button id="logout">Cerrar sesión</button>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="main-content">
+    <h2>Administrar Banners</h2>
+
+    <!-- Sección para agregar un nuevo banner -->
+    <section class="panel">
+      <h3>Agregar Banner</h3>
+      <form id="formBanner" class="form-banner">
+        <input type="file" id="imagenFile" accept="image/*" required /> <!-- Selección de imagen -->
+        <input type="number" id="orden" placeholder="Orden" min="1" required /> <!-- Orden numérico -->
+        <input type="text" id="link_destino" placeholder="Link destino (opcional)" /> <!-- Link opcional -->
+        <label><input type="checkbox" id="estado" checked /> Activo</label> <!-- Checkbox de estado -->
+        <button type="submit">Agregar</button> <!-- Botón para subir banner -->
+      </form>
+    </section>
+
+    <!-- Sección de lista de banners -->
+    <section class="panel">
+      <h3>Lista de Banners</h3>
+      <div class="tabla-contenedor">
+        <table id="tablaBanners">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Orden</th>
+              <th>Link destino</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="bannersList"></tbody> <!-- Contenido generado por JS -->
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts JS -->
+  <script src="js/adminSupabaseClient.js"></script> <!-- Inicialización Supabase -->
+  <script src="js/admin_banners.js"></script> <!-- Lógica CRUD de banners -->
+</body>
+</html>

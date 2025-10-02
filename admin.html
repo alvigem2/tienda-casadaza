@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Admin</h2>
+    <button onclick="location.href='admin.html'">Inicio</button>
+    <button onclick="location.href='banners_admin.html'">Banners</button>
+    <button onclick="location.href='productos_admin.html'">Productos</button>
+    <button onclick="location.href='registro_admin.html'">Registrar</button>
+    <button onclick="location.href='ventas_admin.html'">Ventas</button>
+    <button id="logout">Cerrar sesión</button>
+  </div>
+
+  <div class="main-content">
+    <p id="adminEmail" class="admin-email">Cargando...</p>
+
+    <div class="stats-row">
+      <div class="stat-panel">
+        <h3>Productos</h3>
+        <p id="totalProductos">-</p>
+      </div>
+      <div class="stat-panel">
+        <h3>Promociones</h3>
+        <p id="totalPromos">-</p>
+      </div>
+      <div class="stat-panel">
+        <h3>Combos</h3>
+        <p id="totalCombos">-</p>
+      </div>
+    </div>
+
+    <!-- Segunda fila -->
+    <div class="middle-row">
+      <div class="banners-panel">
+        <h3>Banners Activos</h3>
+        <div class="banners-carousel">
+          <button class="carousel-btn" onclick="moverCarrusel(-1)">❮</button>
+          <div class="banner-img-container">
+            <img id="bannerImg" src="" alt="Banner actual" />
+          </div>
+          <button class="carousel-btn" onclick="moverCarrusel(1)">❯</button>
+        </div>
+      </div>
+
+      <div class="total-ganancias">
+        <div class="ganancias-header">
+          <h3>Ganancias</h3>
+          <select id="rangoGanancias" onchange="actualizarGanancias()">
+            <option value="48h">Últimas 48h</option>
+            <option value="7d">Últimos 7 días</option>
+            <option value="30d">Últimos 30 días</option>
+            <option value="total">Totales</option>
+          </select>
+        </div>
+        <h3><p id="gananciasTotales">Bs. 0</p></h3>
+      </div>
+    </div>
+
+    <!-- Gráfica + Productos más vendidos -->
+    <div class="bottom-row">
+      <div class="ventas-analytics">
+        <h3>Ventas por día</h3>
+        <canvas id="ventasChart"></canvas>
+      </div>
+
+      <div class="productos-vendidos">
+        <h3>Productos más vendidos</h3>
+        <ul id="listaProductosVendidos"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts al final para que el DOM esté listo -->
+  <script src="js/adminSupabaseClient.js"></script>
+  <script src="js/admin_dashboard.js"></script>
+</body>
+</html>
